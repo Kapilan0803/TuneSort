@@ -1,0 +1,1 @@
+"""Isai local music organizer."""

@@ -1,0 +1,18 @@
+ISAI  |  TAMIL MUSIC ORGANIZER
+
+1. Extract the entire ZIP file on your Windows PC.
+2. Install Python 3.10 or newer if you do not have it.
+3. Open the Isai folder and double-click start-windows.bat.
+4. Keep the terminal open. Use the address it prints in Chrome or Edge.
+5. Click Try demo to practice with 11 short clips.
+6. Click Start over, then Choose music folder to select your own songs.
+7. Review the suggestions. Use Save song list to keep a text backup.
+8. Click Create folders & copy. Choose a destination with enough free space.
+
+Isai copies every scanned song, even when a filter is active.
+It never moves or deletes your originals. Unclear matches go to Uncategorized.
+The suggestions come from text and metadata. Listen before accepting them.
+Press Ctrl+C in the terminal to stop the app when you are done.
+
+To run in VS Code, open this folder and enter python app.py in the terminal.
+See README.md for instructions and docs/PROJECT.md for the technical guide.

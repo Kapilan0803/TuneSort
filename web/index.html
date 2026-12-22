@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Isai • Tamil Music Organizer</title>
+    <link rel="icon" href="/images/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/vendor/jsmediatags.min.js" defer></script>
+    <script type="module" src="/js/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="width split">
+        <div class="row identity">
+          <img src="/images/mark.svg" width="40" height="40" alt="" /><strong>Isai</strong
+          ><span>Tamil Music Organizer</span>
+        </div>
+        <div class="row navtools">
+          <button id="history" class="quiet"><i data-icon="History"></i>History</button>
+          <button id="settings" class="quiet"><i data-icon="Settings"></i>Settings</button>
+        </div>
+      </nav>
+    </header>
+    <div class="width" id="page">
+      <div class="notice" hidden id="notice" role="status">
+        <span id="message"></span
+        ><button class="icon" aria-label="Dismiss" id="dismiss"><i data-icon="X"></i></button>
+      </div>
+      <noscript>Please enable JavaScript in Edge or Chrome to use Isai.</noscript>
+      <main id="intro">
+        <section class="hero">
+          <div class="text">
+            <h1>Your Tamil music,<br /><em>sorted by mood.</em></h1>
+            <p>
+              Pick a folder, review the suggestions and save organized copies. Your original songs
+              stay untouched.
+            </p>
+            <div class="row actions">
+              <button class="gold" id="start" disabled>
+                <i data-icon="FolderOpen"></i>Choose music folder
+              </button>
+              <button class="outline" id="demo" disabled><i data-icon="Play"></i>Try demo</button>
+            </div>
+          </div>
+          <img class="art" alt="" src="/images/album.svg" />
+        </section>
+        <div class="split section-title">
+          <h2>Folder preview</h2>
+          <span class="soft"><i data-icon="FolderPlus"></i>11 folders in Tamil Songs</span>
+        </div>
+        <section id="examples" aria-label="Output folders"></section>
+      </main>
+      <section id="wait" hidden>
+        <img class="spin" alt="" src="/images/mark.svg" width="64" height="64" />
+        <h2 id="waitTitle"></h2>
+        <progress id="progress"></progress>
+        <p id="waitInfo" role="status"></p>
+        <button id="stop">Stop</button>
+      </section>
+      <main id="workspace" hidden>
+        <div class="split top">
+          <div>
+            <button id="home" class="quiet small"><i data-icon="ArrowLeft"></i>Start over</button>
+            <h2 id="sourceName"></h2>
+            <p id="stats" class="muted"></p>
+          </div>
+          <div class="row controls">
+            <button id="saveList"><i data-icon="Download"></i>Save song list</button>
+            <button id="loadList"><i data-icon="Upload"></i>Load song list</button
+            ><input type="file" accept=".tsv,.txt" id="loadFile" hidden />
+            <button class="primary" id="copy">
+              <i data-icon="FolderPlus"></i>Create folders &amp; copy
+            </button>
+          </div>
+        </div>
+        <div id="done" role="status" hidden>
+          <h3 id="doneTitle"></h3>
+          <p id="result"></p>
+          <button id="saveIssues" hidden>Save error report</button>
+        </div>
+        <div class="workgrid">
+          <aside class="surface">
+            <div class="caption">Folders</div>
+            <div id="filters"></div>
+          </aside>
+          <section class="surface" id="list">
+            <div class="row tools">
+              <label class="search"
+                ><i data-icon="Search"></i
+                ><input
+                  type="search"
+                  id="search"
+                  placeholder="Search songs, movies or artists"
+                  aria-label="Search"
+              /></label>
+              <select id="bulk" aria-label="Set category for all filtered songs"></select>
+              <button id="undo" title="Undo last category change" disabled>
+                <i data-icon="Undo2"></i>Undo
+              </button>
+            </div>
+            <div class="tableHead"><span>Song</span><span>Matched by</span><span>Folder</span></div>
+            <div id="songs" tabindex="0" aria-label="Songs"></div>
+            <div id="shown" class="muted"></div>
+          </section>
+        </div>
+      </main>
+      <footer class="split">
+        <span class="row"
+          ><i data-icon="LockKeyhole"></i>Local only. Your songs stay on this computer.</span
+        >
+        <button id="help" class="quiet"><i data-icon="CircleHelp"></i>How it works</button>
+      </footer>
+    </div>
+    <section id="listen" hidden>
+      <div class="width split">
+        <div class="player-title">
+          <strong id="nowName" class="cut"></strong><span id="playHint" class="cut"></span>
+        </div>
+        <div class="row media">
+          <button id="previous" class="icon" aria-label="Previous song">
+            <i data-icon="SkipBack"></i>
+          </button>
+          <audio id="audio" controls preload="none"></audio>
+          <button id="next" class="icon" aria-label="Next song">
+            <i data-icon="SkipForward"></i>
+          </button>
+          <button id="close" class="icon" aria-label="Close player"><i data-icon="X"></i></button>
+        </div>
+      </div>
+    </section>
+    <dialog id="confirm">
+      <h2>Make sorted copies</h2>
+      <p id="copyInfo"></p>
+      <div class="inset">
+        Choose a destination with enough space. If a Tamil Songs folder already exists, Isai adds a
+        number to the new folder name.
+      </div>
+      <div class="split bottom">
+        <button data-close>Cancel</button
+        ><button id="choose" class="primary">Choose destination<i data-icon="ArrowRight"></i></button>
+      </div>
+    </dialog>
+    <dialog id="preferences">
+      <div class="split">
+        <h2>Settings</h2>
+        <button class="icon" data-close aria-label="Close"><i data-icon="X"></i></button>
+      </div>
+      <label class="split setting">Old Classics before<select id="cutoff"></select></label>
+      <p>Only automatic year suggestions change. Your manual choices are kept.</p>
+      <label class="row setting"
+        ><input id="skipIntro" type="checkbox" checked />Skip intros on long tracks</label
+      >
+      <p>
+        Start previews up to 38 seconds into songs longer than 55 seconds. This option lasts until you
+        close the page.
+      </p>
+      <button id="apply" class="primary">Save settings</button>
+    </dialog>
+    <dialog id="guide">
+      <div class="split">
+        <h2>How it works</h2>
+        <button class="icon" data-close aria-label="Close"><i data-icon="X"></i></button>
+      </div>
+      <h3>1. Pick a folder</h3>
+      <p>
+        Use Chrome or Edge on a computer. Isai scans audio files in the folder and its subfolders. Try
+        the demo for 11 original practice clips.
+      </p>
+      <h3>2. Review the suggestions</h3>
+      <p>
+        Isai checks Tamil and English song titles, music tags, subfolders and dates. It doesn’t
+        analyse lyrics or sound. Open Uncategorized to review missing matches.
+      </p>
+      <p>
+        Play a song and use number keys 1 through 9 and 0 to assign a folder and continue. The keys
+        appear beside the folders during playback.
+      </p>
+      <h3>3. Make copies</h3>
+      <p>
+        All scanned songs are copied, including tracks outside your current filter. Originals stay
+        untouched. Use Save song list for a text backup you can edit or load later.
+      </p>
+      <div class="inset">
+        On this PC, SQLite remembers your manual choices, the year setting and your last 50 copy
+        summaries. You can clear the summaries in History.
+      </div>
+    </dialog>
+    <dialog id="log">
+      <div class="split">
+        <h2>Copy history</h2>
+        <button class="icon" data-close aria-label="Close"><i data-icon="X"></i></button>
+      </div>
+      <div id="runs"></div>
+      <button id="clear" hidden>Clear history</button>
+    </dialog>
+  </body>
+</html>
